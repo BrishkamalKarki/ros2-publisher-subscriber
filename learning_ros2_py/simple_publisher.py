@@ -1,14 +1,14 @@
 
 """
-I am curently creating a minimal level publisher node in ROS2 that sends the hello world msg 
+I am curently creating a minimal level publisher node in ROS2 that sends the hello world self.msg 
 to the topic.
 
 topic description: 
-/simple_topic_py - std_msgs/String
+/simple_topic_py - std_self.msgs/String
 
-author: Karna Raj Karki
-date: May 11 2026
-
+author: Karna Raj Karki 
+date: May 11 2026 
+ 
 """
 
 # importing the required module
@@ -32,17 +32,17 @@ class PublisherNode(Node):
 
   def timer_callback(self):
     # creating a new string message object 
-    msg = String()
+    self.msg = String()
 
     # getting the message to publish
-    msg.data = 'Hello World: %d' % self.i
+    self.msg.data = 'Oi, .......: %d' % self.i
 
     # publishing the message to topic 
-    self.publisher_1.publish(msg)
+    self.publisher_1.publish(self.msg)
       # here self.publisher is the publisher object and publish is the method of Publish
       
     # self.get_logger is replaced by Logger object and info is the method of Logger Class/Object
-    self.get_logger().info("just published: %s" % msg.data)
+    self.get_logger().info("just published: %s" % self.msg.data)
 
     self.i += 1
 

@@ -13,19 +13,19 @@ import rclpy
 from rclpy.node import Node
 from std_msgs.msg import String
 
-class Subscriber(Node):
+class SubscriberNode(Node):
   def __init__(self):
     super().__init__('subscriber_node')
     self.subscriber_1 = self.create_subscription(
       String, '/simple_topic_py', self.listener_callback, 10
     )
-
+ 
   def listener_callback(self, msg):
-    self.get_logger().info("just published %s" % msg.data)
+    self.get_logger().info("just published: %s" % msg.data)
 
 def main():
-  rclpy.init()
-  subscriber_node = Subscriber()
+  rclpy.init() 
+  subscriber_node = SubscriberNode() 
   rclpy.spin(subscriber_node)
   subscriber_node.destroy_node()
   rclpy.shutdown()
